@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+<title id="title">Icarus Verilog waveform for overlapping 1011 detection</title>
+<desc id="desc">The input stream 10110110 produces two one-cycle Moore detection pulses after the fourth and seventh bits.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#1f2328}.label{font-size:15px}.small{font-size:12px;fill:#57606a}.signal{font-size:14px;font-weight:bold}</style>
+<text x="24" y="30" font-size="19" font-weight="bold">Overlapping test stream: 10110110</text>
+<text x="24" y="50" class="small">Rendered from docs/fsm_seq_detector.vcd (time in ns)</text>
+<line x1="220.0" y1="55" x2="220.0" y2="320" stroke="#d8dee4" stroke-dasharray="3 4"/>
+<text x="220.0" y="342" text-anchor="middle" class="small">100</text>
+<line x1="327.5" y1="55" x2="327.5" y2="320" stroke="#d8dee4" stroke-dasharray="3 4"/>
+<text x="327.5" y="342" text-anchor="middle" class="small">110</text>
+<line x1="435.0" y1="55" x2="435.0" y2="320" stroke="#d8dee4" stroke-dasharray="3 4"/>
+<text x="435.0" y="342" text-anchor="middle" class="small">120</text>
+<line x1="542.5" y1="55" x2="542.5" y2="320" stroke="#d8dee4" stroke-dasharray="3 4"/>
+<text x="542.5" y="342" text-anchor="middle" class="small">130</text>
+<line x1="650.0" y1="55" x2="650.0" y2="320" stroke="#d8dee4" stroke-dasharray="3 4"/>
+<text x="650.0" y="342" text-anchor="middle" class="small">140</text>
+<line x1="757.5" y1="55" x2="757.5" y2="320" stroke="#d8dee4" stroke-dasharray="3 4"/>
+<text x="757.5" y="342" text-anchor="middle" class="small">150</text>
+<line x1="865.0" y1="55" x2="865.0" y2="320" stroke="#d8dee4" stroke-dasharray="3 4"/>
+<text x="865.0" y="342" text-anchor="middle" class="small">160</text>
+<line x1="972.5" y1="55" x2="972.5" y2="320" stroke="#d8dee4" stroke-dasharray="3 4"/>
+<text x="972.5" y="342" text-anchor="middle" class="small">170</text>
+<line x1="1080.0" y1="55" x2="1080.0" y2="320" stroke="#d8dee4" stroke-dasharray="3 4"/>
+<text x="1080.0" y="342" text-anchor="middle" class="small">180</text>
+<line x1="220" y1="320" x2="1080" y2="320" stroke="#57606a"/>
+<text x="650" y="365" text-anchor="middle" class="label">Time (ns)</text>
+<text x="24" y="85" class="signal">clk</text>
+<path d="M 220.0 90.0 L 273.8 90.0 L 273.8 72.0 L 327.5 72.0 L 327.5 90.0 L 381.3 90.0 L 381.3 72.0 L 435.0 72.0 L 435.0 90.0 L 488.8 90.0 L 488.8 72.0 L 542.5 72.0 L 542.5 90.0 L 596.3 90.0 L 596.3 72.0 L 650.0 72.0 L 650.0 90.0 L 703.8 90.0 L 703.8 72.0 L 757.5 72.0 L 757.5 90.0 L 811.3 90.0 L 811.3 72.0 L 865.0 72.0 L 865.0 90.0 L 918.8 90.0 L 918.8 72.0 L 972.5 72.0 L 972.5 90.0 L 1026.3 90.0 L 1026.3 72.0 L 1080.0 72.0 L 1080.0 90.0 L 1080.0 90.0" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round"/>
+<text x="24" y="145" class="signal">rst (active-low)</text>
+<path d="M 220.0 132.0 L 1037.0 132.0 L 1037.0 150.0 L 1080.0 150.0" fill="none" stroke="#cf222e" stroke-width="3" stroke-linejoin="round"/>
+<text x="24" y="205" class="signal">in_bit</text>
+<path d="M 220.0 192.0 L 327.5 192.0 L 327.5 210.0 L 435.0 210.0 L 435.0 192.0 L 650.0 192.0 L 650.0 210.0 L 757.5 210.0 L 757.5 192.0 L 972.5 192.0 L 972.5 210.0 L 1080.0 210.0" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round"/>
+<text x="24" y="265" class="signal">detected</text>
+<path d="M 220.0 270.0 L 596.3 270.0 L 596.3 252.0 L 703.8 252.0 L 703.8 270.0 L 918.8 270.0 L 918.8 252.0 L 1026.3 252.0 L 1026.3 270.0 L 1080.0 270.0" fill="none" stroke="#1a7f37" stroke-width="3" stroke-linejoin="round"/>
+<text x="24" y="309" class="signal">state</text>
+<rect x="220.0" y="292" width="53.8" height="25" rx="4" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="246.9" y="309" text-anchor="middle" class="small">S0</text>
+<rect x="273.8" y="292" width="107.5" height="25" rx="4" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="327.5" y="309" text-anchor="middle" class="small">S1</text>
+<rect x="381.3" y="292" width="107.5" height="25" rx="4" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="435.0" y="309" text-anchor="middle" class="small">S2</text>
+<rect x="488.8" y="292" width="107.5" height="25" rx="4" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="542.5" y="309" text-anchor="middle" class="small">S3</text>
+<rect x="596.3" y="292" width="107.5" height="25" rx="4" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="650.0" y="309" text-anchor="middle" class="small">S4</text>
+<rect x="703.8" y="292" width="107.5" height="25" rx="4" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="757.5" y="309" text-anchor="middle" class="small">S2</text>
+<rect x="811.3" y="292" width="107.5" height="25" rx="4" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="865.0" y="309" text-anchor="middle" class="small">S3</text>
+<rect x="918.8" y="292" width="107.5" height="25" rx="4" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="972.5" y="309" text-anchor="middle" class="small">S4</text>
+<rect x="1026.3" y="292" width="53.8" height="25" rx="4" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="1053.1" y="309" text-anchor="middle" class="small">S2</text>
+<text x="24" y="395" class="small">S4 asserts detected for one complete clock cycle after each overlapping match.</text>
+</svg>

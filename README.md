@@ -1,5 +1,7 @@
 # 4-Bit Sequence Detectors
 
+[![Simulation CI](https://github.com/VinishRavi/Finite_State_Machine/actions/workflows/sim.yml/badge.svg?branch=vinishravi-sequence-detector-1011)](https://github.com/VinishRavi/Finite_State_Machine/actions/workflows/sim.yml)
+
 Two Verilog FSM implementations detect configurable, overlapping 4-bit
 patterns. Both default to `1011` and use a synchronous active-low reset.
 
@@ -95,13 +97,18 @@ coverage bin is empty. It writes the GTKWave-compatible trace
 `docs/fsm_seq_detector.vcd`; `docs/waveform.svg` is rendered from that trace.
 
 Run both default-pattern testbenches from the repository root with Icarus
-Verilog:
+Verilog and GNU Make:
 
 ```sh
-iverilog -g2005 -o sim/moore_test src/fsm_seq_detector.v sim/tb_fsm_seq_detector.v
-vvp sim/moore_test
-iverilog -g2005 -o sim/mealy_test src/fsm_seq_detector_mealy.v sim/tb_fsm_seq_detector_mealy.v
-vvp sim/mealy_test
+make sim
+```
+
+Additional project commands:
+
+```sh
+make lint  # Verilator --lint-only -Wall on both RTL modules
+make wave  # Run simulation, then open the VCD in GTKWave
+make clean # Remove compiled build outputs
 ```
 
 The testbenches are parameterized too. To run both with `PATTERN=4'b1101`
@@ -115,7 +122,10 @@ vvp sim/mealy_1101
 ```
 
 Each testbench prints `PASS` on success and terminates with an error on mismatch.
-Open the Moore trace with GTKWave using `gtkwave docs/fsm_seq_detector.vcd`.
+The GitHub Actions workflow runs the simulations and Verilator lint on every
+push and pull request. The `lint` target uses Verilator's `--lint-only -Wall`
+mode; the simulation trace can also be opened directly with
+`gtkwave docs/fsm_seq_detector.vcd`.
 
 `sim/fsm_seq_detector_sva.sv` contains concurrent assertions that check the
 Moore output/state relationship and that synchronous reset clears the detector.
@@ -130,6 +140,11 @@ SystemVerilog simulator that supports SVA and define `ENABLE_CONCURRENT_SVA`.
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── sim.yml                 # Simulation and lint CI
+├── .gitignore
+├── Makefile                        # sim, lint, wave, and clean targets
 ├── src/
 │   ├── fsm_seq_detector.v           # Configurable 5-state Moore FSM
 │   └── fsm_seq_detector_mealy.v     # Configurable 4-state Mealy FSM

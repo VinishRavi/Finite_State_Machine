@@ -1,0 +1,23 @@
+name: Simulation CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog and Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y iverilog verilator
+      - name: Run simulations
+        run: make sim
+      - name: Lint RTL
+        run: make lint

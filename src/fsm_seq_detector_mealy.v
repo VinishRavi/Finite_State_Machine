@@ -24,7 +24,7 @@ module fsm_seq_detector_mealy #(
         input [2:0] current_state;
         input bit_value;
         reg [2:0] matched_len;
-        integer total_len;
+        reg [3:0] total_len;
         reg [2:0] candidate;
         begin
             if (current_state == COMPLETE)
@@ -34,13 +34,13 @@ module fsm_seq_detector_mealy #(
 
             candidate = (PATTERN[3:1] >> (3 - matched_len)) << 1;
             candidate[0] = bit_value;
-            total_len = matched_len + 1;
+            total_len = {1'b0, matched_len} + 4'd1;
 
-            if ((matched_len == 3) && (bit_value == PATTERN[0]))
+            if ((matched_len == 3'd3) && (bit_value == PATTERN[0]))
                 advance = COMPLETE;
-            else if ((total_len >= 3) && (candidate[2:0] == PATTERN[3:1]))
+            else if ((total_len >= 4'd3) && (candidate[2:0] == PATTERN[3:1]))
                 advance = S3;
-            else if ((total_len >= 2) && (candidate[1:0] == PATTERN[3:2]))
+            else if ((total_len >= 4'd2) && (candidate[1:0] == PATTERN[3:2]))
                 advance = S2;
             else if (candidate[0] == PATTERN[3])
                 advance = S1;

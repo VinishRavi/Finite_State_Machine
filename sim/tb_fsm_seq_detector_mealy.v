@@ -10,6 +10,8 @@ module tb_fsm_seq_detector_mealy #(
     reg [3:0] history;
     integer valid_count;
     integer i;
+    integer random_seed;
+    integer random_value;
     reg expected;
     localparam [2:0] BORDER_LEN =
         (PATTERN[3:1] == PATTERN[2:0]) ? 3'd3 :
@@ -72,6 +74,7 @@ module tb_fsm_seq_detector_mealy #(
         in_bit = 1'b0;
         history = 4'b0000;
         valid_count = 0;
+        random_seed = 32'h51eed;
         reset_dut();
 
         for (i = 0; i < 3; i = i + 1)
@@ -100,6 +103,12 @@ module tb_fsm_seq_detector_mealy #(
             apply_bit(PATTERN[i]);
         reset_dut();
         apply_pattern();
+
+        reset_dut();
+        for (i = 0; i < 128; i = i + 1) begin
+            random_value = $random(random_seed);
+            apply_bit(random_value[0]);
+        end
 
         $display("PASS: all Mealy FSM sequence detector tests passed");
         $finish;

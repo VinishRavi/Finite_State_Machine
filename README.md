@@ -88,7 +88,10 @@ codes `3'b101`, `3'b110`, and `3'b111` recover on the next rising edge.
 Each parameterized self-checking testbench checks a single match with leading
 noise, a near-match, an overlapping/repeated match, and reset during a partial
 prefix. Both were simulated with all 16 possible 4-bit `PATTERN` values. The
-Moore testbench writes the GTKWave-compatible trace
+testbenches also feed 128 deterministic pseudo-random bits through a sliding
+history reference model. The Moore testbench prints visit counts for `S0`–`S4`
+and transition counts for input `0` and `1` from each state, and fails if any
+coverage bin is empty. It writes the GTKWave-compatible trace
 `docs/fsm_seq_detector.vcd`; `docs/waveform.svg` is rendered from that trace.
 
 Run both default-pattern testbenches from the repository root with Icarus
@@ -114,6 +117,13 @@ vvp sim/mealy_1101
 Each testbench prints `PASS` on success and terminates with an error on mismatch.
 Open the Moore trace with GTKWave using `gtkwave docs/fsm_seq_detector.vcd`.
 
+`sim/fsm_seq_detector_sva.sv` contains concurrent assertions that check the
+Moore output/state relationship and that synchronous reset clears the detector.
+Icarus Verilog 12 does not support concurrent `assert property` syntax, so the
+regular Icarus testbench runs equivalent procedural checks. To enable the
+concurrent checker, compile the Moore testbench and this file with a
+SystemVerilog simulator that supports SVA and define `ENABLE_CONCURRENT_SVA`.
+
 ![Simulation waveform for the overlapping test stream](docs/waveform.svg)
 
 ## Project structure
@@ -125,7 +135,8 @@ Open the Moore trace with GTKWave using `gtkwave docs/fsm_seq_detector.vcd`.
 │   └── fsm_seq_detector_mealy.v     # Configurable 4-state Mealy FSM
 ├── sim/
 │   ├── tb_fsm_seq_detector.v        # Moore self-checking testbench
-│   └── tb_fsm_seq_detector_mealy.v  # Mealy self-checking testbench
+│   ├── tb_fsm_seq_detector_mealy.v  # Mealy self-checking testbench
+│   └── fsm_seq_detector_sva.sv      # Optional concurrent SVA checker
 ├── docs/
 │   ├── state_diagram.svg           # FSM state diagram
 │   ├── waveform.svg                # Rendered simulation trace

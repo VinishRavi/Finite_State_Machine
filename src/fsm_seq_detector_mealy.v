@@ -39,13 +39,13 @@ module fsm_seq_detector_mealy #(
             if ((matched_len == 3'd3) && (bit_value == PATTERN[0]))
                 advance = COMPLETE;
             else if ((total_len >= 4'd3) && (candidate[2:0] == PATTERN[3:1]))
-                advance = S3;
+                advance = {1'b0, S3};
             else if ((total_len >= 4'd2) && (candidate[1:0] == PATTERN[3:2]))
-                advance = S2;
+                advance = {1'b0, S2};
             else if (candidate[0] == PATTERN[3])
-                advance = S1;
+                advance = {1'b0, S1};
             else
-                advance = S0;
+                advance = {1'b0, S0};
         end
     endfunction
 

@@ -1,0 +1,4 @@
+read_verilog src/fsm_seq_detector.v
+synth -top fsm_seq_detector -noabc
+abc -lut 4
+stat

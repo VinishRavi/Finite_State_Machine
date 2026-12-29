@@ -13,13 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Icarus Verilog and Verilator
+      - name: Install Icarus Verilog, Verilator, and Yosys
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y iverilog verilator
+          sudo apt-get install --no-install-recommends -y iverilog verilator yosys
       - name: Run simulations
         run: make sim
       - name: Lint RTL
         run: make lint
+      - name: Estimate LUT4 area
+        run: make area
       - name: Clean generated outputs
         run: make clean

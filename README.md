@@ -107,6 +107,7 @@ Additional project commands:
 
 ```sh
 make lint  # Verilator --lint-only -Wall on both RTL modules
+make area  # Yosys LUT4 estimates for Moore and Mealy
 make wave  # Run simulation, then open the VCD in GTKWave
 make clean # Remove compiled build outputs
 ```
@@ -128,6 +129,10 @@ RTL modules with no warnings, including no inferred-latch warnings. The
 simulation trace can also be opened directly with
 `gtkwave docs/fsm_seq_detector.vcd`.
 
+Yosys area estimates are mapped to generic 4-input LUTs; the `make area`
+target reruns both reports. These figures are comparative estimates, not
+device-specific timing or placement results.
+
 `sim/fsm_seq_detector_sva.sv` contains concurrent assertions that check the
 Moore output/state relationship and that synchronous reset clears the detector.
 Icarus Verilog 12 does not support concurrent `assert property` syntax, so the
@@ -145,7 +150,7 @@ SystemVerilog simulator that supports SVA and define `ENABLE_CONCURRENT_SVA`.
 │   └── workflows/
 │       └── sim.yml                 # Simulation and lint CI
 ├── .gitignore
-├── Makefile                        # sim, lint, wave, and clean targets
+├── Makefile                        # sim, lint, area, wave, and clean targets
 ├── src/
 │   ├── fsm_seq_detector.v           # Configurable 5-state Moore FSM
 │   └── fsm_seq_detector_mealy.v     # Configurable 4-state Mealy FSM
@@ -153,6 +158,9 @@ SystemVerilog simulator that supports SVA and define `ENABLE_CONCURRENT_SVA`.
 │   ├── tb_fsm_seq_detector.v        # Moore self-checking testbench
 │   ├── tb_fsm_seq_detector_mealy.v  # Mealy self-checking testbench
 │   └── fsm_seq_detector_sva.sv      # Optional concurrent SVA checker
+├── synth/
+│   ├── moore.ys                    # Moore LUT4 area report
+│   └── mealy.ys                    # Mealy LUT4 area report
 ├── docs/
 │   ├── state_diagram.svg           # FSM state diagram
 │   ├── waveform.svg                # Rendered simulation trace

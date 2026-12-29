@@ -123,8 +123,9 @@ vvp sim/mealy_1101
 
 Each testbench prints `PASS` on success and terminates with an error on mismatch.
 The GitHub Actions workflow runs the simulations and Verilator lint on every
-push and pull request. The `lint` target uses Verilator's `--lint-only -Wall`
-mode; the simulation trace can also be opened directly with
+push and pull request. `make lint` passes Verilator `--lint-only -Wall` on both
+RTL modules with no warnings, including no inferred-latch warnings. The
+simulation trace can also be opened directly with
 `gtkwave docs/fsm_seq_detector.vcd`.
 
 `sim/fsm_seq_detector_sva.sv` contains concurrent assertions that check the

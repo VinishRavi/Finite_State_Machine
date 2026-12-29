@@ -21,3 +21,5 @@ jobs:
         run: make sim
       - name: Lint RTL
         run: make lint
+      - name: Clean generated outputs
+        run: make clean

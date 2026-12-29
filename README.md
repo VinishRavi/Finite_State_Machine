@@ -1,7 +1,7 @@
-# 1011 Sequence Detector
+# 4-Bit Sequence Detectors
 
-A five-state, overlapping **Moore** FSM implemented in Verilog. It asserts
-`detected` for one full clock cycle after the serial pattern `1011` completes.
+Two Verilog FSM implementations detect configurable, overlapping 4-bit
+patterns. Both default to `1011` and use a synchronous active-low reset.
 
 ## Interface
 
@@ -10,14 +10,53 @@ A five-state, overlapping **Moore** FSM implemented in Verilog. It asserts
 | `clk` | input | Rising-edge clock |
 | `rst` | input | Synchronous active-low reset; sampled on `posedge clk` |
 | `in_bit` | input | Serial input bit |
-| `detected` | output | Moore output; high for one cycle after a completed `1011` |
+| `detected` | output | Match indication; timing depends on the selected FSM type |
 
-## State encoding and transitions
+## Configurable pattern
 
-The states represent prefixes of `1011`; `S4` is the one-cycle detection state.
-The encodings are `S0=000`, `S1=001`, `S2=010`, `S3=011`, and `S4=100`.
+Both modules expose `parameter [3:0] PATTERN = 4'b1011`. `PATTERN[3]` is the
+first serial bit and `PATTERN[0]` is the last. For example:
 
-| Current state | Meaning / output | `in_bit=0` | `in_bit=1` |
+```verilog
+fsm_seq_detector #(.PATTERN(4'b1101)) detector (...);
+fsm_seq_detector_mealy #(.PATTERN(4'b1101)) detector (...);
+```
+
+The transition logic retains the longest suffix that is also a prefix of the
+configured pattern, so both versions support overlaps. For `1011`, the stream
+`1011011` produces two detections.
+
+![1011 Moore FSM state diagram](docs/state_diagram.svg)
+
+## Moore and Mealy comparison
+
+| Property | Moore (`fsm_seq_detector`) | Mealy (`fsm_seq_detector_mealy`) |
+| --- | --- | --- |
+| States | 5 (`S0`–`S4`) | 4 (`S0`–`S3`) |
+| Output | Current state is `S4` | State is `S3` and `in_bit` is the final pattern bit |
+| Timing | One-cycle `S4` pulse after the final bit is sampled | Combinational result in the final-bit cycle; 0 additional cycles |
+| Glitch sensitivity | State-only output is stable against input changes between clock edges | Depends directly on `in_bit`; input changes can cause glitches |
+
+The Moore pulse is asserted immediately after the rising edge that samples the
+final bit, and remains high for one full cycle. This is often described as the
+one-cycle Moore output state; it does not wait an additional full clock edge.
+The Mealy result can be observed before that edge, trading an output state for
+combinational sensitivity. Use the Moore output where a glitch-free indication
+is required; register or otherwise condition the Mealy output at its interface
+if the receiving logic requires a synchronous signal.
+
+Both implementations use binary state encodings: the Moore FSM has five states
+in three flip-flops, and the Mealy FSM has four states in two flip-flops. A
+one-hot Moore encoding would use five flip-flops (one per state) and may reduce
+decode depth or improve timing at the cost of more registers. The RTL uses
+explicit binary encodings; synthesis tools may offer their own FSM recoding.
+
+## State table
+
+For the default `PATTERN=1011`, the Moore states are encoded as `S0=000` through
+`S4=100`:
+
+| State | Meaning / output | `in_bit=0` | `in_bit=1` |
 | --- | --- | --- | --- |
 | `S0` (`000`) | no prefix / `detected=0` | `S0` | `S1` |
 | `S1` (`001`) | prefix `1` / `detected=0` | `S2` | `S1` |
@@ -25,34 +64,55 @@ The encodings are `S0=000`, `S1=001`, `S2=010`, `S3=011`, and `S4=100`.
 | `S3` (`011`) | prefix `101` / `detected=0` | `S2` | `S4` |
 | `S4` (`100`) | match `1011` / `detected=1` | `S2` | `S1` |
 
-The detection state retains the matched suffix `1`: with a following `0` the
-machine proceeds to `S2` (`10`), and with a following `1` it proceeds to `S1`
-(`1`). Thus `1011011` produces two detections. `detected` depends only on the
-current state and is high for exactly one full cycle after the final input bit
-is sampled.
+`S4` retains the matched suffix `1`: on the next `0` it continues as `10`
+(`S2`), and on the next `1` it continues as `1` (`S1`).
 
-![1011 Moore FSM state diagram](docs/state_diagram.svg)
+The default Mealy implementation uses `M0=00` through `M3=11`; its output is
+asserted on the `M3` transition with input `1`:
+
+| Current state | Matched prefix | `in_bit=0` | `in_bit=1` |
+| --- | --- | --- | --- |
+| `M0` (`00`) | none | `M0`, `detected=0` | `M1`, `detected=0` |
+| `M1` (`01`) | `1` | `M2`, `detected=0` | `M1`, `detected=0` |
+| `M2` (`10`) | `10` | `M0`, `detected=0` | `M3`, `detected=0` |
+| `M3` (`11`) | `101` | `M2`, `detected=0` | `M1`, `detected=1` |
+
+## Reset and illegal-state recovery
+
+`rst` is synchronous and active-low in both modules. The `default` branch in
+each next-state `case` recovers to `S0`; in the binary Moore encoding, illegal
+codes `3'b101`, `3'b110`, and `3'b111` recover on the next rising edge.
 
 ## Verification
 
-The self-checking testbench covers a single match with leading noise, the
-overlapping stream `10110110`, false starts, and reset during the partial prefix
-`101`. It checks the Moore output after each rising edge and writes a VCD trace
-to `docs/fsm_seq_detector.vcd`.
+Each parameterized self-checking testbench checks a single match with leading
+noise, a near-match, an overlapping/repeated match, and reset during a partial
+prefix. Both were simulated with all 16 possible 4-bit `PATTERN` values. The
+Moore testbench writes the GTKWave-compatible trace
+`docs/fsm_seq_detector.vcd`; `docs/waveform.svg` is rendered from that trace.
 
-With Icarus Verilog installed, run from the repository root:
-
-```sh
-iverilog -g2005 -o sim/detector_test src/fsm_seq_detector.v sim/tb_fsm_seq_detector.v
-vvp sim/detector_test
-```
-
-The testbench prints `PASS` if every expected Moore output matches; a mismatch
-terminates the simulation with an error. Open the recorded trace with GTKWave:
+Run both default-pattern testbenches from the repository root with Icarus
+Verilog:
 
 ```sh
-gtkwave docs/fsm_seq_detector.vcd
+iverilog -g2005 -o sim/moore_test src/fsm_seq_detector.v sim/tb_fsm_seq_detector.v
+vvp sim/moore_test
+iverilog -g2005 -o sim/mealy_test src/fsm_seq_detector_mealy.v sim/tb_fsm_seq_detector_mealy.v
+vvp sim/mealy_test
 ```
+
+The testbenches are parameterized too. To run both with `PATTERN=4'b1101`
+(decimal 13):
+
+```sh
+iverilog -g2005 -Ptb_fsm_seq_detector.PATTERN=13 -o sim/moore_1101 src/fsm_seq_detector.v sim/tb_fsm_seq_detector.v
+vvp sim/moore_1101
+iverilog -g2005 -Ptb_fsm_seq_detector_mealy.PATTERN=13 -o sim/mealy_1101 src/fsm_seq_detector_mealy.v sim/tb_fsm_seq_detector_mealy.v
+vvp sim/mealy_1101
+```
+
+Each testbench prints `PASS` on success and terminates with an error on mismatch.
+Open the Moore trace with GTKWave using `gtkwave docs/fsm_seq_detector.vcd`.
 
 ![Simulation waveform for the overlapping test stream](docs/waveform.svg)
 
@@ -61,9 +121,11 @@ gtkwave docs/fsm_seq_detector.vcd
 ```text
 .
 ├── src/
-│   └── fsm_seq_detector.v           # Synthesizable 1011 Moore FSM
+│   ├── fsm_seq_detector.v           # Configurable 5-state Moore FSM
+│   └── fsm_seq_detector_mealy.v     # Configurable 4-state Mealy FSM
 ├── sim/
-│   └── tb_fsm_seq_detector.v       # Directed self-checking testbench
+│   ├── tb_fsm_seq_detector.v        # Moore self-checking testbench
+│   └── tb_fsm_seq_detector_mealy.v  # Mealy self-checking testbench
 ├── docs/
 │   ├── state_diagram.svg           # FSM state diagram
 │   ├── waveform.svg                # Rendered simulation trace

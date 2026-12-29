@@ -22,16 +22,16 @@ module fsm_seq_detector #(
     function [2:0] advance;
         input [2:0] current_state;
         input bit_value;
-        integer matched_len;
+        reg [2:0] matched_len;
         integer total_len;
-        reg [3:0] candidate;
+        reg [2:0] candidate;
         begin
             if (current_state == S4)
                 matched_len = BORDER_LEN;
             else
                 matched_len = current_state;
 
-            candidate = (PATTERN >> (4 - matched_len)) << 1;
+            candidate = (PATTERN[3:1] >> (3 - matched_len)) << 1;
             candidate[0] = bit_value;
             total_len = matched_len + 1;
 

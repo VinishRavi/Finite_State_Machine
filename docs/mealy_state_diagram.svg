@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title description">
+  <title id="title">1011 overlapping Mealy sequence detector</title>
+  <desc id="description">Four states track prefixes of 1011. Edge labels show input slash output. The M3 transition on input 1 asserts detected and falls back to M1 to preserve overlap.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#57606a"/>
+    </marker>
+    <style>
+      .edge { fill: none; stroke: #57606a; stroke-width: 2.5; marker-end: url(#arrow); }
+      .edge-detect { fill: none; stroke: #1a7f37; stroke-width: 3; marker-end: url(#arrow); }
+      .node { fill: #ddf4ff; stroke: #0969da; stroke-width: 3; }
+      .state { font: 700 20px Arial, sans-serif; fill: #1f2328; text-anchor: middle; }
+      .prefix { font: 14px Arial, sans-serif; fill: #57606a; text-anchor: middle; }
+      .label { font: 16px Arial, sans-serif; fill: #1f2328; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+      .detect-label { font: 700 15px Arial, sans-serif; fill: #116329; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+      .caption { font: 16px Arial, sans-serif; fill: #57606a; }
+    </style>
+  </defs>
+  <rect width="1000" height="650" fill="#fff"/>
+  <text x="28" y="36" class="caption">Default pattern 1011 · transition labels: input / detected</text>
+
+  <path class="edge" d="M250 190 L440 190"/>
+  <text class="label" x="345" y="172">1 / 0</text>
+
+  <path class="edge" d="M190 132 C148 48 272 48 230 132"/>
+  <text class="label" x="210" y="80">0 / 0</text>
+
+  <path class="edge" d="M500 132 C458 48 582 48 540 132"/>
+  <text class="label" x="520" y="80">1 / 0</text>
+
+  <path class="edge" d="M470 250 C416 320 300 368 235 420"/>
+  <text class="label" x="354" y="337">0 / 0</text>
+
+  <path class="edge" d="M190 420 L190 270"/>
+  <text class="label" x="148" y="350">0 / 0</text>
+
+  <path class="edge" d="M250 480 L440 480"/>
+  <text class="label" x="345" y="462">1 / 0</text>
+
+  <path class="edge" d="M440 515 C365 600 275 600 250 515"/>
+  <text class="label" x="345" y="584">0 / 0</text>
+
+  <path class="edge-detect" d="M550 440 C700 388 700 282 550 232"/>
+  <text class="detect-label" x="666" y="338">1 / 1 · DETECT</text>
+
+  <circle class="node" cx="220" cy="210" r="60"/>
+  <circle class="node" cx="500" cy="210" r="60"/>
+  <circle class="node" cx="220" cy="480" r="60"/>
+  <circle class="node" cx="500" cy="480" r="60"/>
+  <text class="state" x="220" y="205">M0</text>
+  <text class="prefix" x="220" y="228">none</text>
+  <text class="state" x="500" y="205">M1</text>
+  <text class="prefix" x="500" y="228">prefix 1</text>
+  <text class="state" x="220" y="475">M2</text>
+  <text class="prefix" x="220" y="498">prefix 10</text>
+  <text class="state" x="500" y="475">M3</text>
+  <text class="prefix" x="500" y="498">prefix 101</text>
+
+  <rect x="690" y="422" width="278" height="112" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="714" y="454" class="state" text-anchor="start">Overlap retained</text>
+  <text x="714" y="480" class="caption">After a match, fallback to M1</text>
+  <text x="714" y="506" class="caption">keeps the suffix “1” as a prefix.</text>
+</svg>

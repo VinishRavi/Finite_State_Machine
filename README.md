@@ -155,7 +155,7 @@ regular Icarus testbench runs equivalent procedural checks. To enable the
 concurrent checker, compile the Moore testbench and this file with a
 SystemVerilog simulator that supports SVA and define `ENABLE_CONCURRENT_SVA`.
 
-## Images
+## Visuals
 
 ### UI design concept
 
@@ -174,6 +174,16 @@ The Moore state diagram shows prefix tracking and overlap-preserving
 transitions:
 
 ![1011 Moore FSM state diagram](docs/state_diagram.svg)
+
+The Mealy diagram labels each transition as `input / output`; the highlighted
+edge is the detection transition:
+
+![1011 Mealy FSM state diagram](docs/mealy_state_diagram.svg)
+
+The timing view compares combinational Mealy matches with the Moore pulse
+after the matching bit is sampled:
+
+![Moore and Mealy detection timing](docs/moore_mealy_timing.svg)
 
 The waveform shows two detections for the overlapping input stream `10110110`:
 
@@ -203,6 +213,8 @@ The waveform shows two detections for the overlapping input stream `10110110`:
 │   ├── moore.ys                    # Moore LUT4 area report
 │   └── mealy.ys                    # Mealy LUT4 area report
 ├── docs/
+│   ├── mealy_state_diagram.svg     # Four-state Mealy FSM diagram
+│   ├── moore_mealy_timing.svg      # Output timing comparison
 │   ├── state_diagram.svg           # FSM state diagram
 │   ├── waveform.svg                # Rendered simulation trace
 │   ├── ui_design.svg               # Static dashboard UI concept

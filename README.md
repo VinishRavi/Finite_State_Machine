@@ -28,8 +28,6 @@ The transition logic retains the longest suffix that is also a prefix of the
 configured pattern, so both versions support overlaps. For `1011`, the stream
 `1011011` produces two detections.
 
-![1011 Moore FSM state diagram](docs/state_diagram.svg)
-
 ## Moore and Mealy comparison
 
 | Property | Moore (`fsm_seq_detector`) | Mealy (`fsm_seq_detector_mealy`) |
@@ -129,9 +127,16 @@ RTL modules with no warnings, including no inferred-latch warnings. The
 simulation trace can also be opened directly with
 `gtkwave docs/fsm_seq_detector.vcd`.
 
-Yosys area estimates are mapped to generic 4-input LUTs; the `make area`
-target reruns both reports. These figures are comparative estimates, not
-device-specific timing or placement results.
+Yosys 0.52 estimates for the default `PATTERN=1011`, using generic 4-input
+LUTs:
+
+| Implementation | Flip-flops | LUT4s |
+| --- | ---: | ---: |
+| Moore (binary, 5 states) | 3 | 5 |
+| Mealy (binary, 4 states) | 2 | 3 |
+
+Run `make area` to regenerate the reports. These are comparative synthesis
+estimates, not device-specific timing or placement results.
 
 `sim/fsm_seq_detector_sva.sv` contains concurrent assertions that check the
 Moore output/state relationship and that synchronous reset clears the detector.
@@ -139,6 +144,15 @@ Icarus Verilog 12 does not support concurrent `assert property` syntax, so the
 regular Icarus testbench runs equivalent procedural checks. To enable the
 concurrent checker, compile the Moore testbench and this file with a
 SystemVerilog simulator that supports SVA and define `ENABLE_CONCURRENT_SVA`.
+
+## Images
+
+The Moore state diagram shows prefix tracking and overlap-preserving
+transitions:
+
+![1011 Moore FSM state diagram](docs/state_diagram.svg)
+
+The waveform shows two detections for the overlapping input stream `10110110`:
 
 ![Simulation waveform for the overlapping test stream](docs/waveform.svg)
 

@@ -143,6 +143,11 @@ estimates, not device-specific timing or placement results.
 See the [verification report](reports/verification-summary.md) for the CI
 simulation and coverage results, lint status, and synthesis estimate.
 
+## Research materials
+
+See [research materials](research/README.md) for annotated FSM, synthesis,
+simulation, waveform, and lint references.
+
 `sim/fsm_seq_detector_sva.sv` contains concurrent assertions that check the
 Moore output/state relationship and that synchronous reset clears the detector.
 Icarus Verilog 12 does not support concurrent `assert property` syntax, so the
@@ -155,11 +160,11 @@ SystemVerilog simulator that supports SVA and define `ENABLE_CONCURRENT_SVA`.
 ### UI design concept
 
 The dashboard mockup illustrates pattern setup, Moore/Mealy selection,
-overlapping match visualization, live FSM state monitoring, and a Reports
-navigation entry. The report details are in
-[reports/verification-summary.md](reports/verification-summary.md). This is a
-static design preview; the repository contains RTL and simulation tools, not a
-GUI application.
+overlapping match visualization, live FSM state monitoring, and Reports and
+Research navigation entries. The report and research details are in
+[reports/verification-summary.md](reports/verification-summary.md) and
+[research/README.md](research/README.md). This is a static design preview; the
+repository contains RTL and simulation tools, not a GUI application.
 
 ![Sequence Detector Lab UI design concept](docs/ui_design.svg)
 
@@ -185,6 +190,8 @@ The waveform shows two detections for the overlapping input stream `10110110`:
 ├── Makefile                        # sim, lint, area, wave, and clean targets
 ├── reports/
 │   └── verification-summary.md     # Simulation, coverage, lint, and area report
+├── research/
+│   └── README.md                   # Annotated external references
 ├── src/
 │   ├── fsm_seq_detector.v           # Configurable 5-state Moore FSM
 │   └── fsm_seq_detector_mealy.v     # Configurable 4-state Mealy FSM

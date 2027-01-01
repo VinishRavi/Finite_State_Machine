@@ -147,6 +147,17 @@ SystemVerilog simulator that supports SVA and define `ENABLE_CONCURRENT_SVA`.
 
 ## Images
 
+### UI design concept
+
+The dashboard mockup illustrates pattern setup, Moore/Mealy selection,
+overlapping match visualization, and live FSM state monitoring. It is a static
+design preview; the repository contains RTL and simulation tools, not a GUI
+application.
+
+![Sequence Detector Lab UI design concept](docs/ui_design.svg)
+
+### State diagram
+
 The Moore state diagram shows prefix tracking and overlap-preserving
 transitions:
 
@@ -178,6 +189,7 @@ The waveform shows two detections for the overlapping input stream `10110110`:
 ├── docs/
 │   ├── state_diagram.svg           # FSM state diagram
 │   ├── waveform.svg                # Rendered simulation trace
+│   ├── ui_design.svg               # Static dashboard UI concept
 │   └── fsm_seq_detector.vcd        # GTKWave-compatible simulation dump
 └── README.md
 ```

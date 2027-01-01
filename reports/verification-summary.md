@@ -21,7 +21,9 @@ of all five states and both input transitions from each state:
 | `S4` | 15 | 5 | 10 |
 
 A local parameter sweep also passed both testbenches for all 16 possible
-4-bit patterns.
+4-bit patterns. The Mealy testbench checks match outputs against its reference
+model but does not collect state or transition coverage; the coverage counts
+above apply only to the Moore FSM.
 
 ## Lint
 

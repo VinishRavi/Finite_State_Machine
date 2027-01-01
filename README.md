@@ -83,6 +83,28 @@ asserted on the `M3` transition with input `1`:
 each next-state `case` recovers to `S0`; in the binary Moore encoding, illegal
 codes `3'b101`, `3'b110`, and `3'b111` recover on the next rising edge.
 
+## Quick start (about one minute)
+
+For the default-pattern simulation, install Git, GNU Make, and Icarus Verilog
+(`iverilog` and `vvp`). On Ubuntu or Debian:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y git make iverilog
+```
+
+Clone the repository and run both self-checking simulations:
+
+```sh
+git clone https://github.com/VinishRavi/Finite_State_Machine.git
+cd Finite_State_Machine
+make sim
+```
+
+Optional tools for the other Make targets: install Verilator for `make lint`,
+Yosys for `make area`, and GTKWave for `make wave` (which also runs `make sim`).
+For all tools on Ubuntu or Debian, install `verilator yosys gtkwave` as well.
+
 ## Verification
 
 Each parameterized self-checking testbench checks a single match with leading
@@ -91,15 +113,10 @@ prefix. Both were simulated with all 16 possible 4-bit `PATTERN` values. The
 testbenches also feed 128 deterministic pseudo-random bits through a sliding
 history reference model. The Moore testbench prints visit counts for `S0`–`S4`
 and transition counts for input `0` and `1` from each state, and fails if any
-coverage bin is empty. It writes the GTKWave-compatible trace
+coverage bin is empty. The Mealy testbench checks outputs against the same
+history-based reference model but does not collect state or transition
+coverage. The Moore testbench writes the GTKWave-compatible trace
 `docs/fsm_seq_detector.vcd`; `docs/waveform.svg` is rendered from that trace.
-
-Run both default-pattern testbenches from the repository root with Icarus
-Verilog and GNU Make:
-
-```sh
-make sim
-```
 
 Additional project commands:
 
